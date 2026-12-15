@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='22' cy='32' r='17' fill='white' stroke='%231d2440' stroke-width='5'/%3E%3Ccircle cx='44' cy='32' r='17' fill='white' stroke='%23ff5d47' stroke-width='5'/%3E%3Ccircle cx='19' cy='32' r='6' fill='%231d2440'/%3E%3Ccircle cx='47' cy='32' r='6' fill='%23ff5d47'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="eye"></span><span class="eye"></span></div>
+      <div>
+        <h1>Double Take</h1>
+        <p id="level-name">Spot the difference</p>
+      </div>
+    </div>
+    <div id="stats">
+      <div class="stat" id="stat-remaining">
+        <span class="stat-value" id="remaining-value">–</span>
+        <span class="stat-label">differences left</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="found-value">0/0</span>
+        <span class="stat-label">found</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="score-value">0</span>
+        <span class="stat-label">score</span>
+      </div>
+      <div class="stat" id="stat-time">
+        <span class="stat-value" id="time-value">0:00</span>
+        <span class="stat-label">time left</span>
+      </div>
+    </div>
+    <nav id="actions">
+      <button id="btn-hint" type="button" title="Hint (H)">Hint <span id="hint-count"></span></button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">Restart</button>
+      <button id="btn-sound" type="button" title="Sound on/off (M)">Sound: on</button>
+      <button id="btn-menu" type="button" title="Level menu (Esc)">Levels</button>
+    </nav>
+  </header>
+
+  <div id="timebar-wrap" aria-hidden="true"><div id="timebar"></div></div>
+  <div id="progress-wrap" aria-hidden="true"><div id="progress"></div></div>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag">Picture A</span><span class="panel-sub">the original</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-left" width="560" height="420"></canvas>
+        <div class="flash" id="flash-left"></div>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag">Picture B</span><span class="panel-sub">spot what changed</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-right" width="560" height="420"></canvas>
+        <div class="flash" id="flash-right"></div>
+      </div>
+    </figure>
+
+    <section id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Double Take</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <div id="level-grid"></div>
+        <div id="overlay-buttons"></div>
+        <p id="overlay-keys"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="help">
+    <span><b>Click</b> either picture to mark a difference</span>
+    <span><b>Arrows / WASD</b> move the magnifier, <b>Enter</b> marks</span>
+    <span><b>H</b> hint</span>
+    <span><b>R</b> restart</span>
+    <span><b>P</b> pause</span>
+    <span class="warn">A wrong click costs 5 seconds</span>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
